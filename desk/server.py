@@ -92,6 +92,10 @@ def create_app(films: Optional[CodeFilms] = None, names: tuple[str, ...] = HERE)
         path = await call(films.file, film, which)
         return FileResponse(path, filename=path.name if download else None, headers={"Cache-Control": "no-cache"})
 
+    @app.api_route("/api/{rest:path}", methods=["GET", "POST", "DELETE"])
+    async def no_such_thing(rest: str) -> None:
+        raise HTTPException(status_code=404, detail="There is no such thing here.")
+
     app.mount("/", StaticFiles(directory=WEB, html=True))
     return app
 
