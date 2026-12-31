@@ -85,7 +85,7 @@ In `my_films/`, apart from the studio, so an update never touches them. Set `COD
 
 ## What Claude may do from the page
 
-It reads the studio and your films, writes only inside the folder of the film it is making, and runs only the studio's own `film` commands. It uses your Claude Code sign-in. The page answers only to your own computer.
+It reads the studio and your films, writes only inside the folder of the film it is making, and runs only the studio's own `film` commands and commands that read files. It uses your Claude Code sign-in. The page answers only to your own computer.
 
 ## Checking a change
 
