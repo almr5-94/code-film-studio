@@ -206,7 +206,8 @@ class CodeFilms:
                 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "1", "-i", str(video), "-frames:v", "1", "-vf", "scale=960:-2", str(part)], check=True, timeout=60)
                 part.replace(picture)
             return picture
-        return self.file(film, "sheet")
+        came_with = self.studio / "docs/pictures" / f"{film}-1.jpg"
+        return came_with if came_with.is_file() else self.file(film, "sheet")
 
     # ---- what was asked
     @staticmethod

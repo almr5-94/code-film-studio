@@ -127,9 +127,9 @@ function Screen({ film, say, locale }: { film: CodeFilm; say: Say; locale: Studi
   if (!has(version)) {
     return (
       <div className="studio-panel flex aspect-video items-center justify-center overflow-hidden rounded-xl bg-[var(--surface-2)]">
-        {film.sheet
+        {film.example && !working(film) ? <img src={codeFilms.poster(film)} alt="" className="h-full w-full object-cover" /> : film.sheet
           ? <img src={codeFilms.sheet(film)} alt={say("The moments of the film so far", "لحظات الفيلم حتى الآن")} className="h-full w-full object-contain" />
-          : <p className="max-w-[40ch] px-6 text-center text-sm text-[var(--text-2)]">{film.example && !working(film) ? say("This film has not been made on this computer yet.", "لم يُنجز هذا الفيلم على هذا الحاسوب بعد.") : say("The first pictures appear here as soon as they are drawn.", "تظهر أولى الصور هنا فور رسمها.")}</p>}
+          : <p className="max-w-[40ch] px-6 text-center text-sm text-[var(--text-2)]">{say("The first pictures appear here as soon as they are drawn.", "تظهر أولى الصور هنا فور رسمها.")}</p>}
       </div>
     );
   }
@@ -250,7 +250,7 @@ function OneFilm({ first, say, locale, onBack }: { first: CodeFilm; say: Say; lo
           {film.example && film.versions.finished && <section className="studio-panel rounded-xl p-4 text-sm text-[var(--text-2)]">{say("This film came with the studio. Press a part to jump to it.", "هذا الفيلم مرفق مع الاستوديو. اضغط على أي جزء للانتقال إليه.")}</section>}
           {film.example && !film.versions.finished && !job && (
             <section className="studio-panel space-y-3 rounded-xl p-4">
-              <p className="text-sm">{say("The code of this film came with the studio. Your graphics card draws it, usually in 15 to 40 minutes.", "كود هذا الفيلم مرفق مع الاستوديو، وترسمه بطاقة الرسومات في حاسوبك، عادة خلال 15 إلى 40 دقيقة.")}</p>
+              <p className="text-sm">{say("The code of this film came with the studio, and it has not been made on this computer yet. Your graphics card draws it, usually in 15 to 40 minutes.", "كود هذا الفيلم مرفق مع الاستوديو، ولم يُنجز على هذا الحاسوب بعد. ترسمه بطاقة الرسومات عادة خلال 15 إلى 40 دقيقة.")}</p>
               <button type="button" className={strong} disabled={busy} onClick={() => void act(() => codeFilms.make(film.id))}><Play className="h-4 w-4" />{say("Make this film", "أنجز هذا الفيلم")}</button>
             </section>
           )}
@@ -287,7 +287,7 @@ function OneFilm({ first, say, locale, onBack }: { first: CodeFilm; say: Say; lo
 
 function Card({ film, say, locale, onOpen }: { film: CodeFilm; say: Say; locale: StudioLocale; onOpen: () => void }) {
   const { words, tone } = badge(film, say);
-  const picture = film.versions.finished || film.versions.draft || film.sheet;
+  const picture = film.versions.finished || film.versions.draft || film.sheet || film.example;
   return (
     <article className="studio-panel overflow-hidden rounded-xl">
       <button type="button" onClick={onOpen} aria-label={say(`Open ${film.title}`, `افتح ${film.title}`)} className="block w-full text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--amber)]">

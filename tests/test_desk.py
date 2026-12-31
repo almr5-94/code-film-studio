@@ -238,6 +238,9 @@ def test_a_computer_without_the_studio_says_what_to_do(films):
 
 def test_the_films_that_came_with_the_studio_can_be_made_here(films):
     assert films.info("sample")["versions"] == {}
+    (films.studio / "docs/pictures").mkdir(parents=True)
+    (films.studio / "docs/pictures/sample-1.jpg").write_text("picture")
+    assert films.poster("sample").read_text() == "picture"  # the desk has something to show before the film is made
     films.make("sample")
     assert until(films, "sample", "done", "failed")["versions"].keys() == {"finished"}
     assert sorted(p.name for p in (films.studio / "films/sample").iterdir()) == ["film.py"]
