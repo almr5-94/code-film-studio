@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# The studio's command, from any folder: film sheet my_film
+here="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+export CODE_FILM_HOME="${CODE_FILM_HOME:-$here/my_films}"
+exec "$here/.venv/bin/python" "$here/studio.py" "$@"

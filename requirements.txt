@@ -1,0 +1,10 @@
+numpy
+numba
+scipy
+scikit-image
+pillow
+pygments
+pytest
+fastapi
+uvicorn
+httpx

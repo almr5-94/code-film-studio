@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Gets the studio ready on a computer with an NVIDIA RTX card, CUDA 12 and ffmpeg. Safe to run again.
+set -euo pipefail
+cd "$(dirname "$(readlink -f "$0")")/.."
+[ -x .venv/bin/python ] || uv venv --python 3.12 .venv
+uv pip install -q -p .venv/bin/python -r requirements.txt
+[ -d third_party/optix-dev ] || git clone -q --depth 1 --branch v8.1.0 https://github.com/NVIDIA/optix-dev third_party/optix-dev
+make -C engine
+.venv/bin/python studio.py films

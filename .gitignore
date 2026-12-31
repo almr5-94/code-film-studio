@@ -1,0 +1,12 @@
+.venv
+__pycache__/
+.pytest_cache/
+build
+cache/
+out/
+third_party
+components/
+*.log
+.token-savior-cache.json
+my_films/
+node_modules/

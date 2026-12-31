@@ -1,0 +1,109 @@
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/hankengrotesk/HankenGrotesk-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/hankengrotesk/HankenGrotesk-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("/fonts/ibmplexsansarabic/IBMPlexSansArabic_400Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("/fonts/ibmplexsansarabic/IBMPlexSansArabic_700Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0a0c;
+  --surface: #101013;
+  --surface-2: #16161a;
+  --surface-3: #1c1c21;
+  --border: #232329;
+  --border-soft: #1a1a1f;
+  --text: #ececef;
+  --text-2: #a0a0a9;
+  --text-3: #686873;
+  --amber: #f0a83c;
+  --amber-dim: rgba(240, 168, 60, 0.14);
+  --green: #4fc283;
+  --green-dim: rgba(79, 194, 131, 0.12);
+  --red: #e5544b;
+  --red-dim: rgba(229, 84, 75, 0.12);
+  --bg-vignette: radial-gradient(1200px 620px at 50% -110px, #131319 0%, var(--bg) 72%);
+
+  --sans: "Hanken Grotesk", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif;
+  --arabic: "IBM Plex Sans Arabic", sans-serif;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #efe4c9;
+  --surface: #fff9ec;
+  --surface-2: #f7edda;
+  --surface-3: #ead8b5;
+  --border: #d7c291;
+  --border-soft: #e7d7b1;
+  --text: #2c2419;
+  --text-2: #766750;
+  --text-3: #998768;
+  --amber: #b8522d;
+  --amber-dim: rgba(184, 82, 45, 0.12);
+  --green: #2f7b4e;
+  --green-dim: rgba(47, 123, 78, 0.12);
+  --red: #b84a3b;
+  --red-dim: rgba(184, 74, 59, 0.11);
+  --bg-vignette:
+    radial-gradient(1200px 560px at 50% -120px, rgba(255, 248, 224, 0.8), transparent 72%),
+    linear-gradient(180deg, rgba(255, 248, 229, 0.96) 0%, rgba(244, 230, 195, 0.94) 54%, rgba(232, 213, 171, 0.98) 100%),
+    repeating-linear-gradient(90deg, rgba(116, 83, 41, 0.035) 0 1px, transparent 1px 36px),
+    repeating-linear-gradient(0deg, rgba(116, 83, 41, 0.028) 0 1px, transparent 1px 28px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image: var(--bg-vignette);
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--arabic);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+}

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Opens the film desk in your browser. bin/desk --port 9000 uses another door.
+cd "$(dirname "$(readlink -f "$0")")/.."
+exec .venv/bin/python -m desk.server "$@"
